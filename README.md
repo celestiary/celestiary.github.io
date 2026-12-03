@@ -1,49 +1,19 @@
-# Celestiary
-<img src="screens/ss-Dec-5-2020.png" width="400" style="float: right;"/>
+# celestiary.github.io
 
-A celestial simulator inspired by Celestia
-(http://shatters.net/celestia), written in JS/three.js/GLSL.
+This repository holds **only the built site** that is served at
+[celestiary.org](https://celestiary.org/).  It has no source, and nothing
+here is edited by hand.
 
-A running instance of Celestiary is available at:
+- **Source, issues and pull requests:** [celestiary/web](https://github.com/celestiary/web).
+- **How it gets here:** each merge to `main` in `celestiary/web` runs its
+  `deploy-prod.yml`, which builds the site and force-replaces the contents of
+  this repository's `gh-pages` branch (`clean: true`).  Anything pushed to
+  `gh-pages` by hand is overwritten by the next deploy.
+- **The domain:** this is the organisation's user page, so its Pages settings
+  hold the custom domain `celestiary.org` (the `CNAME` file on `gh-pages`),
+  and `celestiary/web`'s own Pages site (the PR previews, a redirect stub)
+  is served under it at `celestiary.org/web/`.  Why it is built this way:
+  [DESIGN.md, Hosting and the domain](https://github.com/celestiary/web/blob/main/DESIGN.md#hosting-and-the-domain).
 
-https://celestiary.github.io/
-
-## Features
-- 9 planets, 20 moons. Accurate major planet orbits
-- 106,747 stars, 5,672 names
-- 89 constellations
-- Time controls for rate and direction of time
-- Kinda works on mobile! :)
-
-See [open issues](https://github.com/celestiary/celestiary/issues) page for upcoming features.
-
-## Design
-
-See [DESIGN.md](DESIGN.md)
-
-## Development
-```
-yarn install
-yarn test
-yarn serve
-# Visit http://localhost:8080/
-```
-
-Edits in the source directory will be available in the app on a page refresh.
-
-For larger changes, it's also a good idea to step through the guide pages (in /guide) to make sure they'll all working.
-
-## Deploy
-The app runs at https://celestiary.github.io/ and is in the celestiary.github.io repo.  From it grab the changes from the web repo and then push them:
-
-```
-git pull upstream main
-git push
-```
-
-## Performance
-A first-time session downloads ~3-5MB, mostly of the stars data.  Planet textures are lazy-fetched as the user moves around the scene, but will bring that upwards to ~10MB in full.
-
-Everything is highly cacheable, so subsequent visits are brief HEAD checks on root resources.
-
-Warm load on a local server is 260B in ~300ms (mostly cache checking).  Page rendering finishes by 1s.
+This `main` branch is deliberately nearly empty.  The old source tree that
+used to live here was a stale copy of `celestiary/web`.
